@@ -11,7 +11,7 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-tfidf = TfidfVectorizer(max_features=5000, ngram_range=(1, 2))
+tfidf = TfidfVectorizer(max_features=2500, ngram_range=(1, 2))
 X_train_tfidf = tfidf.fit_transform(X_train)
 X_test_tfidf = tfidf.transform(X_test)
 

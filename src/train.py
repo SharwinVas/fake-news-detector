@@ -10,7 +10,7 @@ X_train_tfidf, X_test_tfidf, y_train, y_test = joblib.load("models/split_data.pk
 models = {
     "Logistic Regression": LogisticRegression(max_iter=1000),
     "Naive Bayes": MultinomialNB(),
-    "Random Forest": RandomForestClassifier(n_estimators=100, max_depth=50)
+    "Random Forest": RandomForestClassifier(n_estimators=50, max_depth=20, min_samples_leaf=5)
 }
 
 results = {}
@@ -26,4 +26,4 @@ best_model_name = max(results, key=results.get)
 best_model = models[best_model_name]
 print(f"\nBest model: {best_model_name} ({results[best_model_name]:.4f})")
 
-joblib.dump(best_model, "models/best_model.pkl", compress=3)
+joblib.dump(best_model, "models/best_model.pkl", compress=9)
