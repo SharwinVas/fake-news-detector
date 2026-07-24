@@ -1,14 +1,275 @@
 <!DOCTYPE html>
-<html>
-<head><title>Fake News Detector</title></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Verdict Desk — Fake News Detector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,500&family=Source+Serif+4:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F1ECDE;
+    --paper-card: #E9E2C8;
+    --ink: #211D17;
+    --ink-soft: #5B563F;
+    --rule: #C9BEA0;
+    --red: #A3312B;
+    --green: #1F5C4D;
+    --brass: #8C6D2F;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--rule) 0.6px, transparent 0.6px);
+    background-size: 6px 6px;
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    line-height: 1.55;
+    padding: 3rem 1.25rem 5rem;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  header.masthead {
+    text-align: center;
+    padding-bottom: 1.25rem;
+    border-bottom: 3px double var(--ink);
+    margin-bottom: 2.25rem;
+  }
+
+  .dateline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 0.6rem;
+  }
+
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 6vw, 3.1rem);
+    letter-spacing: -0.01em;
+    margin: 0 0 0.5rem;
+    line-height: 1;
+  }
+
+  .subhead {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (max-width: 620px) {
+    .board { grid-template-columns: 1fr; }
+  }
+
+  .label-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 220px;
+    background: var(--paper-card);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    padding: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    resize: vertical;
+  }
+
+  textarea::placeholder {
+    color: var(--ink-soft);
+    opacity: 0.75;
+  }
+
+  textarea:focus-visible, button:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+  }
+
+  button.stamp-btn {
+    margin-top: 1rem;
+    width: 100%;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  button.stamp-btn:hover {
+    background: #3A3428;
+  }
+
+  .howto {
+    border-left: 1px solid var(--rule);
+    padding-left: 1.5rem;
+  }
+
+  .howto ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .howto li {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .howto li:last-child { margin-bottom: 0; }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--brass);
+    padding-top: 0.1rem;
+  }
+
+  .result-wrap {
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .stamp {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border: 4px double currentColor;
+    border-radius: 6px;
+    transform: rotate(-4deg);
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp {
+      animation: stamp-in 0.28s ease-out;
+    }
+  }
+
+  @keyframes stamp-in {
+    from { transform: rotate(-4deg) scale(1.5); opacity: 0; }
+    to   { transform: rotate(-4deg) scale(1);   opacity: 1; }
+  }
+
+  .stamp.real { color: var(--green); }
+  .stamp.fake { color: var(--red); }
+
+  .confidence-line {
+    margin-top: 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  footer.fineprint {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .credit-line {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-style: normal;
+  }
+</style>
+</head>
 <body>
-    <h1>Fake News Detection System</h1>
-    <form method="POST">
-        <textarea name="news_text" rows="8" cols="60" placeholder="Paste news article text here..."></textarea><br>
-        <button type="submit">Check</button>
-    </form>
-    {% if prediction %}
-        <h2>Result: {{ prediction }} ({{ confidence }}% confidence)</h2>
-    {% endif %}
+<div class="page">
+
+  <header class="masthead">
+    <p class="dateline">Issue No. 001 · Wire Desk</p>
+    <h1 class="title">The Verdict Desk</h1>
+    <p class="subhead">Paste an article. Get a verdict, stamped in seconds.</p>
+  </header>
+
+  <form method="POST">
+    <div class="board">
+      <div>
+        <label class="label-eyebrow" for="news_text">Submit copy for review</label>
+        <textarea id="news_text" name="news_text" placeholder="Paste the full article text here — headline and body, if you have both.">{{ request.form.get('news_text', '') }}</textarea>
+        <button class="stamp-btn" type="submit">Send to the desk &rarr;</button>
+      </div>
+
+      <div class="howto">
+        <span class="label-eyebrow">How it works</span>
+        <ol>
+          <li><span class="step-num">01</span><span>Paste in a full, article-length piece of text.</span></li>
+          <li><span class="step-num">02</span><span>The model scans it for patterns tied to real or fake reporting.</span></li>
+          <li><span class="step-num">03</span><span>Get a verdict, stamped with a confidence score.</span></li>
+        </ol>
+      </div>
+    </div>
+  </form>
+
+  {% if prediction %}
+  <div class="result-wrap">
+    <div class="stamp {{ 'real' if prediction == 'Real News' else 'fake' }}">
+      {{ prediction }}
+    </div>
+    <p class="confidence-line">Confidence — {{ confidence }}%</p>
+  </div>
+  {% endif %}
+
+  <footer class="fineprint">
+    Detects writing patterns associated with misinformation in its training data — not a fact-checker.
+    <p class="credit-line">Made by Sharwin Vas</p>
+  </footer>
+
+</div>
 </body>
 </html>
