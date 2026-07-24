@@ -1,14 +1,25 @@
 import re
 import string
 import pandas as pd
+import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
+
+try:
+    nltk.data.find('corpora/stopwords')
+except LookupError:
+    nltk.download('stopwords')
+
+try:
+    nltk.data.find('corpora/wordnet')
+except LookupError:
+    nltk.download('wordnet')
 
 stop_words = set(stopwords.words('english'))
 lemmatizer = WordNetLemmatizer()
 
 LEAKAGE_PATTERNS = [
-    r'^[A-Z][A-Za-z\.,\s]+\(Reuters\)\s*-\s*',  # dateline e.g. "WASHINGTON (Reuters) -"
+    r'^[A-Z][A-Za-z\.,\s]+\(Reuters\)\s*-\s*',  
     r'\(reuters\)',
     r'reuters',
     r'21st century wire',
